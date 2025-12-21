@@ -1,0 +1,5 @@
+packages:
+  # 所有在 packages/ 目录下的项目
+  - "packages/**"
+  # 排除某些目录（如果需要的话）
+  - "!**/test/**"
