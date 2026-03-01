@@ -10,7 +10,9 @@ export default defineConfig({
     },
   },
   server: {
+    host: true,
     port: 16166,
+    strictPort: true,
     open: true,
     cors: true,
   },

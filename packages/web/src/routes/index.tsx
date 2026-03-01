@@ -5,13 +5,19 @@ import Loading from "@/components/Loading";
 const HomePage = lazy(() =>
   import("@/pages/Home").then((module) => ({
     default: module.HomePage,
-  }))
+  })),
 );
 
 const UserPage = lazy(() =>
   import("@/pages/User").then((module) => ({
     default: module.UserPage,
-  }))
+  })),
+);
+
+const VideoPlayerPage = lazy(() =>
+  import("@/pages/VideoPlayer").then((module) => ({
+    default: module.VideoPlayerPage,
+  })),
 );
 
 export interface RouteConfig {
@@ -36,6 +42,15 @@ const routerConfig: RouteConfig[] = [
     element: (
       <Suspense fallback={<Loading />}>
         <UserPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: "/player",
+    label: "视频播放器",
+    element: (
+      <Suspense fallback={<Loading />}>
+        <VideoPlayerPage />
       </Suspense>
     ),
   },
