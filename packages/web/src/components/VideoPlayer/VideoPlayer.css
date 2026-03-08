@@ -4,7 +4,8 @@
   align-items: stretch;
   width: 100%;
   box-sizing: border-box;
-  max-width: 900px;
+  max-width: 800px;
+  min-width: 300px;
   margin: 0 auto;
   background: #000;
   color: #fff;
@@ -12,13 +13,16 @@
 .vp-video-wrap {
   position: relative;
   width: 100%;
+  height: 450px;
   background: #000;
+  overflow: hidden;
 }
 .vp-video {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
   background: black;
+  object-fit: contain;
   -webkit-user-select: none;
 }
 .vp-controls {
@@ -84,5 +88,61 @@
   }
   .vp-row {
     gap: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .vp-container {
+    max-width: 100%;
+    min-width: 280px;
+  }
+  .vp-video-wrap {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .vp-container {
+    min-width: 100%;
+  }
+  .vp-video-wrap {
+    height: 280px;
+  }
+}
+
+.vp-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.vp-loading.show {
+  opacity: 1;
+}
+
+.vp-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid #fff;
+  border-radius: 50%;
+  animation: vp-spin 1s linear infinite;
+}
+
+@keyframes vp-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }

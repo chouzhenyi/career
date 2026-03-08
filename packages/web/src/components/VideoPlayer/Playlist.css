@@ -1,0 +1,54 @@
+.playlist {
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  width: 250px;
+  max-height: 400px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.playlist h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+.playlist-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.playlist-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  transition: background 0.2s;
+}
+
+.playlist-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.playlist-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .playlist {
+    padding: 8px;
+  }
+  .playlist-item {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .playlist {
+    width: 100%;
+    max-height: 200px;
+  }
+}

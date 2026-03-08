@@ -1,0 +1,26 @@
+.video-player-page {
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.video-player-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .video-player-layout {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-player-page {
+    padding: 0 8px;
+  }
+  .video-player-layout {
+    gap: 12px;
+  }
+}
