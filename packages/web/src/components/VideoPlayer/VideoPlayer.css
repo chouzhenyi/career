@@ -3,6 +3,7 @@
   flex-direction: column;
   align-items: stretch;
   width: 100%;
+  box-sizing: border-box;
   max-width: 900px;
   margin: 0 auto;
   background: #000;
@@ -31,6 +32,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 .vp-btn {
   background: transparent;
@@ -41,6 +43,8 @@
 }
 .vp-progress {
   width: 100%;
+  touch-action: none;
+  -webkit-touch-callout: none;
 }
 .vp-time {
   font-size: 12px;
@@ -54,6 +58,10 @@
   height: 6px;
   background: #333;
   border-radius: 3px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .vp-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -64,10 +72,17 @@
 }
 
 @media (max-width: 600px) {
+  .vp-container {
+    max-width: 100%;
+  }
   .vp-controls {
     padding: 6px;
   }
   .vp-btn {
     font-size: 14px;
+    padding: 4px;
+  }
+  .vp-row {
+    gap: 4px;
   }
 }
