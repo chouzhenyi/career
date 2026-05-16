@@ -3,24 +3,66 @@
   box-sizing: border-box;
 }
 
+.video-player-page h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.video-player-page p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #666;
+}
+
 .video-player-layout {
   display: flex;
   gap: 20px;
   align-items: flex-start;
 }
 
+.video-player-sidebar {
+  order: 1;
+}
+
+.video-player-main {
+  order: 2;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ====== 平板端 ====== */
 @media (max-width: 768px) {
   .video-player-layout {
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+  }
+  /* 移动端视频优先显示 */
+  .video-player-sidebar {
+    order: 2;
+  }
+  .video-player-main {
+    order: 1;
+    width: 100%;
+  }
+  .video-player-page p {
+    font-size: 13px;
+    margin-bottom: 8px;
   }
 }
 
+/* ====== 手机端 ====== */
 @media (max-width: 480px) {
   .video-player-page {
-    padding: 0 8px;
+    padding: 0 6px;
+  }
+  .video-player-page h2 {
+    font-size: 17px;
+  }
+  .video-player-page p {
+    font-size: 12px;
+    margin-bottom: 6px;
   }
   .video-player-layout {
-    gap: 12px;
+    gap: 8px;
   }
 }

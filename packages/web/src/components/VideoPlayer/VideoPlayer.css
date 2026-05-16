@@ -9,11 +9,12 @@
   margin: 0 auto;
   background: #000;
   color: #fff;
+  flex: 1;
 }
 .vp-video-wrap {
   position: relative;
   width: 100%;
-  height: 450px;
+  aspect-ratio: 16 / 9;
   background: #000;
   overflow: hidden;
 }
@@ -75,9 +76,11 @@
   border-radius: 50%;
 }
 
-@media (max-width: 600px) {
+/* ====== 平板端 ====== */
+@media (max-width: 768px) {
   .vp-container {
     max-width: 100%;
+    min-width: 0;
   }
   .vp-controls {
     padding: 6px;
@@ -91,22 +94,33 @@
   }
 }
 
-@media (max-width: 600px) {
+/* ====== 手机端 ====== */
+@media (max-width: 480px) {
   .vp-container {
-    max-width: 100%;
-    min-width: 280px;
+    min-width: 0;
+    border-radius: 4px;
+    overflow: hidden;
   }
-  .vp-video-wrap {
-    height: 250px;
+  .vp-controls {
+    padding: 4px 6px;
+    gap: 4px;
   }
-}
-
-@media (max-width: 768px) {
-  .vp-container {
-    min-width: 100%;
+  .vp-btn {
+    font-size: 13px;
+    padding: 3px;
   }
-  .vp-video-wrap {
-    height: 280px;
+  .vp-time {
+    font-size: 11px;
+  }
+  .vp-small {
+    font-size: 11px;
+  }
+  .vp-range {
+    height: 4px;
+  }
+  .vp-range::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
   }
 }
 

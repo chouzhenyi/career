@@ -1,24 +1,34 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import VideoPlayer from "@/components/VideoPlayer/VideoPlayer";
 import Playlist from "@/components/VideoPlayer/Playlist";
+import { useVideoList } from "@/hooks/useVideoList";
 import "./index.css";
 
 export const VideoPlayerPage = () => {
-  const videos = [
-    "/videos/健身房奇遇记.mp4",
-    "/videos/小骚逼.mp4",
-    "/videos/张津愈.mp4",
-    "/videos/抽烟老骚逼.mp4",
-    "/videos/新垣结衣.mp4",
-    "/videos/方格.mp4",
-    "/videos/激动.mp4",
-    "/videos/衣架子.mp4",
-    "/videos/装修工.mp4",
-    "/videos/重能.mp4",
-    "/videos/食堂.mp4",
-  ];
+  const {
+    videos,
+    loading,
+    error,
+    total,
+    filteredCount,
+    sortField,
+    sortOrder,
+    keyword,
+    setSortField,
+    setSortOrder,
+    setKeyword,
+    refresh,
+    setVideoMeta,
+  } = useVideoList({ pollInterval: 5000 });
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const poster = "";
+
+  const currentVideo = videos[currentIndex];
+
+  const handleSelect = (index: number) => {
+    setCurrentIndex(index);
+  };
 
   return (
     <div className="video-player-page">
@@ -27,12 +37,28 @@ export const VideoPlayerPage = () => {
         适用于手机浏览器，支持播放/暂停、拖动、音量、倍速、全屏、画中画与下载。
       </p>
       <div className="video-player-layout">
-        <Playlist
-          videos={videos}
-          currentIndex={currentIndex}
-          onSelect={setCurrentIndex}
-        />
-        <VideoPlayer src={videos[currentIndex]} poster={poster} />
+        <div className="video-player-sidebar">
+          <Playlist
+            videos={videos}
+            currentIndex={currentIndex}
+            onSelect={handleSelect}
+            loading={loading}
+            error={error}
+            total={total}
+            filteredCount={filteredCount}
+            sortField={sortField}
+            sortOrder={sortOrder}
+            keyword={keyword}
+            setSortField={setSortField}
+            setSortOrder={setSortOrder}
+            setKeyword={setKeyword}
+            refresh={refresh}
+            setVideoMeta={setVideoMeta}
+          />
+        </div>
+        <div className="video-player-main">
+          <VideoPlayer src={currentVideo?.path} poster={poster} />
+        </div>
       </div>
     </div>
   );
